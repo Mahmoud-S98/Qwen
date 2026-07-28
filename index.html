@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Server</title>
+  </head>
+  <body></body>
+  <script>
+    async function getOptions(url) {
+      const res = await fetch(url, {
+        method: "OPTIONS",
+      });
+
+      if (!res.ok) {
+        throw new Error(`Request failed with status ${res.status}: ${res.statusText}`);
+      }
+
+      console.log("Allow:", res.headers.get("Allow"));
+      console.log("Access-Control-Allow-Methods:", res.headers.get("Access-Control-Allow-Methods"));
+      console.log("Access-Control-Allow-Headers:", res.headers.get("Access-Control-Allow-Headers"));
+    }
+
+    const run = async () => {
+      await fetch("http://localhost:3000/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer token",
+        },
+        body: JSON.stringify({ name: "Mahmoud" }),
+      });
+    };
+  </script>
+</html>
+
